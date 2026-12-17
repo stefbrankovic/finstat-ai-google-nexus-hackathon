@@ -1,108 +1,179 @@
-# FinStat AI - CFO in Your Pocket for Serbian Entrepreneurs
 
-> **Google Nexus Hackathon 2026** · AI/ML Solutions for Real-World Impact  
-> Proof of Concept · April 2026
+
+https://github.com/user-attachments/assets/2dcfd9ba-a9f5-407d-a6aa-c6a3e27e0a3d
+
+# 💼 FinStat AI
+
+> **AI-powered financial management platform for small and medium-sized enterprises (SMEs)**
+
+FinStat AI combines a real-time analytics dashboard with an autonomous AI financial strategist powered by **Google Gemini 2.5 Flash**. Banking transactions, employee payroll, and tax obligations are unified in a single interface — queryable via natural language.
 
 ---
 
-## Problem
+## 🚀 Features
 
-Small and medium business owners in Serbia are simultaneously CEO, CFO, and legal team - without ERP systems or dedicated staff to handle finances, accounting, and regulatory compliance.
+- **Real-time KPI Dashboard** — Live overview of income, expenses, and cash flow
+- **Retrospective Analytics** — Month-over-month comparisons and business health scoring
+- **90-Day Cash Flow Forecasting** — Predictive engine built into the analytics module
+- **AI Financial Advisor** — Conversational agent that reads and writes financial data autonomously
+- **Natural Language Queries** — Ask questions like *"What were our top expenses last month?"* and get instant answers
+- **Unified Data View** — Employees, invoices, expenses, and payroll in one place
 
-- **Financial fog** - bank balance is visible, but cashflow, risks, and trends stay under the radar
-- **Regulatory jungle** - e-invoices, VAT, labor law keep changing; legal advisors are expensive
-- **Missed opportunities** - billions of dinars in grants and subsidies go unnoticed
-
-~120,000 SMEs in Serbia: too complex for Excel, too small for SAP.  
-**No one is serving them directly.**
-
-
-![Teamwork](assets/DSC_0266.JPG)
 ---
 
-## Solution
-
-An end-to-end platform with two outputs:
+## 🏗️ Architecture
 
 ```
-INPUTS                   AI Engine                 OUTPUTS
-──────                   ─────────                 ───────
-Bank account      →    Database          →    Dashboard
-e-Invoices        →    NLP analysis      →    AI Chatbot
-Legal legislation →    Forecasting
-                         Regulatory checks
+┌─────────────────────────────────────────┐
+│           Streamlit Frontend            │
+│  Home │ Analytics │ Advisor │ Settings  │
+└──────────────────┬──────────────────────┘
+                   │
+         ┌─────────▼──────────┐
+         │    AI Agent Layer   │
+         │  Gemini 2.5 Flash   │
+         │  (Function Calling) │
+         └─────────┬──────────┘
+                   │
+     ┌─────────────▼─────────────┐
+     │   Financial Tools Engine  │
+     │  (src/tools.py)           │
+     │  - SQL read/write tools   │
+     │  - Health score engine    │
+     │  - Forecast generator     │
+     └─────────────┬─────────────┘
+                   │
+         ┌─────────▼──────────┐
+         │   SQLite Database   │
+         │  database/finance.db│
+         └────────────────────┘
 ```
 
-### Dashboard
-- Complete financial analytics and visualization
-- 90-day cashflow forecast powered by ML
-- Real-time alerts and recommendations
+---
 
-### AI Chatbot
-- Financial and legal advisor tailored to the Serbian market
-- Quarterly reports on demand
-- Business strategy and growth planning
+## 📁 Project Structure
+
+```
+FinStat AI/
+├── src/
+│   ├── main.py          # Streamlit dashboard (UI entry point)
+│   ├── ai_agent.py      # Gemini agent setup and orchestration
+│   ├── tools.py         # AI tools + analytics engines
+│   └── database.py      # DB connection and schema initialization
+├── database/
+│   └── finance.db       # SQLite persistence file
+├── seed_tr.py           # Seed script (generates Feb–Apr 2026 history)
+├── .env                 # Environment variables (API key)
+└── requirements.txt     # Python dependencies
+```
 
 ---
 
-## Why Now? Why Serbia?
+## 🗄️ Database Schema
 
-| | |
-|---|---|
-| **120,000** | SMEs - potential users |
-| **2023** | e-Invoices became mandatory - data is already digital |
-| **0** | local AI solutions tracking domestic regulation |
-| **Summer 2026** | e-Delivery notes rollout announced |
-
-PSD2 directive is opening up banking APIs. The SEF system generates structured data that nobody is fully utilizing. No domestic competitor understands JSON, SEF, and Serbian legal acts simultaneously.
-
-![Teamwork](assets/DSC_0270.JPG)
----
-
-## Business Model (SaaS)
-
-| Plan | Price | Target |
-|------|-------|--------|
-| Starter | €29/mo | Early-stage entrepreneur |
-| **Pro** ⭐ | **€69/mo** | Companies with 5–50 employees |
-| Agency | €199/mo | Accountants & holding companies |
-
-Alternative cost: consultant ~€3,200/yr · lawyer ~€800/yr · missed grant ~€5,000+  
-→ Pro plan saves up to 60% of that value.
+| Table | Description |
+|-------|-------------|
+| `zaposleni` | Employee records and payroll data |
+| `troskovi` | Business expenses |
+| `fakture` | Invoices |
+| `chat_poruke` | AI conversation history |
 
 ---
 
-## Roadmap
+## ⚙️ Getting Started
 
-| Phase | Timeline | What |
-|-------|----------|------|
-| ✅ MVP | Hackathon → Q2 2026 | Bank API (JSON), e-Invoices (JSON), Dashboard, AI Chatbot |
-| Phase 2 | Q2–Q3 2026 | PDF legal acts, regulatory database, legal Q&A, alerts |
-| Phase 3 | Q4 2026 | SEF integration, emails, grants & subsidies tracker |
+### 1. Prerequisites
+
+- Python 3.9+
+- A [Google Gemini API key](https://aistudio.google.com/app/apikey)
+
+### 2. Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/MihStev/Hackathon_2025_2026.git
+cd Hackathon_2025_2026
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### 3. Environment Configuration
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+### 4. Initialize the Database
+
+```bash
+python src/database.py
+```
+
+### 5. Seed Sample Data
+
+This generates a three-month business history (February – April 2026):
+
+```bash
+python seed_tr.py
+```
+
+### 6. Run the Application
+
+```bash
+streamlit run src/main.py
+```
+
+The app will be available at `http://localhost:8501`.
 
 ---
 
-## Materials
+## 🤖 AI Agent
 
-- 📊 [`presentation/FinStat_AI_pitch.pptx`](presentation/FinStat_AI_pitch_git_vs.pptx) - pitch deck
-- 🎥 [`demo/FinStat_video.mp4`](demo/FinStat_video.mp4) - system demo
-- 🖼️ [`assets/`](assets/) - photos from the pitch defense
+The agent (powered by **Gemini 2.5 Flash**) is restricted to the financial domain via a strict `system_instruction`. It can:
 
----
+- **Read data** — execute SQL queries via `citaj_bazu_sql`
+- **Write data** — add records via `dodaj_trosak` and related tools
+- **Reason autonomously** — chain multiple tool calls to answer complex queries
 
-## Team
-
-Built at **Google Nexus Hackathon 2026**.
-
-- [Stefan Branković](https://github.com/stefbrankovic) - system design, data pipeline, pitch presentation
-- [Dobrica Janković](https://github.com/dobricaJankovic) - system design, data pipeline
-- [Ilija Trajković](https://github.com/Trajko03) - system design, data pipeline
-- [Mihajlo Stevanović](https://github.com/MihStev) - system design, data pipeline
-
-![Teamwork](assets/DSC_0166.JPG)
+Example prompts:
+- *"Prikaži mi ukupne troškove za mart."*
+- *"Dodaj novi trošak: kancelarijski materijal, 15,000 RSD."*
+- *"Koji zaposleni ima najveću platu?"*
 
 ---
 
-## Tech Stack
+## 📊 Dashboard Tabs
 
-`Python` · `REST APIs` · `JSON` · `NLP` · `ML (cashflow forecasting)` · `Dashboard`
+| Tab | Serbian Name | Content |
+|-----|-------------|---------|
+| Home | Početna | KPI cards, recent activity feed |
+| Analytics | Analitika | Health score, comparisons, 90-day forecast |
+| Advisor | Savetnik | Conversational AI interface |
+| Settings | Podešavanja | System configuration |
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | [Streamlit](https://streamlit.io/) |
+| AI Model | Google Gemini 2.5 Flash |
+| AI SDK | `google-generativeai` |
+| Database | SQLite |
+| Language | Python 3.9+ |
+
+---
+
+## 📄 License
+
+This project was developed for **Hackathon 2025/2026**. See repository for license details.
+
+---
+
+<p align="center">
+  Built with ❤️ for SMEs — because every small business deserves enterprise-grade financial intelligence.
+</p>
